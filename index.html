@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Vinuthna Vadikari — Full Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#fafaf8;
+  --surface:#ffffff;
+  --ink:#0f0f0d;
+  --ink2:#3d3d38;
+  --muted:#8a8a82;
+  --border:#e8e6e1;
+  --border2:#d4d1ca;
+  --accent:#1a1a16;
+  --gold:#b8860b;
+  --gold-light:#f5f0e8;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'Epilogue',system-ui,sans-serif;
+  --radius:4px;
+  --radius-lg:10px;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── SELECTION ── */
+::selection{background:#1a1a16;color:#fff}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:99px}
+
+/* ── SIDE RULE ── */
+.side-rule{
+  position:fixed;left:28px;top:0;bottom:0;width:1px;
+  background:linear-gradient(to bottom,transparent 0%,var(--border) 15%,var(--border) 85%,transparent 100%);
+  z-index:10;
+}
+.side-rule-right{left:auto;right:28px}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0 64px;
+  height:64px;
+  background:rgba(250,250,248,0.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+
+.nav-name{
+  font-family:var(--serif);
+  font-size:17px;
+  font-weight:500;
+  color:var(--ink);
+  text-decoration:none;
+  letter-spacing:0.01em;
+}
+
+.nav-center{
+  position:absolute;left:50%;transform:translateX(-50%);
+  display:flex;gap:0;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:var(--muted);
+  font-size:12.5px;
+  font-weight:500;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  padding:8px 18px;
+  transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--ink)}
+
+.nav-right{
+  display:flex;align-items:center;gap:10px;
+}
+
+.availability-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:#16a34a;
+  box-shadow:0 0 0 2px rgba(22,163,74,0.2);
+  animation:breathe 3s infinite;
+}
+@keyframes breathe{
+  0%,100%{box-shadow:0 0 0 2px rgba(22,163,74,0.2)}
+  50%{box-shadow:0 0 0 5px rgba(22,163,74,0.08)}
+}
+
+.availability-text{font-size:12px;color:var(--muted);font-weight:400;letter-spacing:0.02em}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1fr 420px;
+  align-items:center;
+  gap:80px;
+  padding:100px 120px 80px 120px;
+  max-width:1280px;
+  margin:0 auto;
+}
+
+.hero-label{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11.5px;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:28px;font-weight:500;
+  animation:fadeIn 0.7s ease both;
+}
+.hero-label::before{content:'';width:28px;height:1px;background:var(--border2)}
+
+h1{
+  font-family:var(--serif);
+  font-size:clamp(52px,6vw,80px);
+  font-weight:500;
+  line-height:1.0;
+  letter-spacing:-0.02em;
+  color:var(--ink);
+  margin-bottom:10px;
+  animation:fadeIn 0.7s 0.08s ease both;
+}
+
+h1 em{
+  font-style:italic;
+  color:var(--ink2);
+}
+
+.hero-title-line{
+  font-family:var(--serif);
+  font-size:clamp(20px,2.5vw,30px);
+  font-weight:400;
+  font-style:italic;
+  color:var(--muted);
+  margin-bottom:36px;
+  animation:fadeIn 0.7s 0.14s ease both;
+}
+
+.hero-bio{
+  font-size:15.5px;
+  color:var(--ink2);
+  line-height:1.75;
+  max-width:500px;
+  margin-bottom:44px;
+  font-weight:300;
+  animation:fadeIn 0.7s 0.2s ease both;
+}
+
+.hero-actions{
+  display:flex;gap:12px;flex-wrap:wrap;
+  animation:fadeIn 0.7s 0.26s ease both;
+}
+
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--sans);font-size:13px;font-weight:500;
+  letter-spacing:0.04em;text-decoration:none;
+  padding:11px 24px;border-radius:var(--radius);
+  transition:all 0.22s;cursor:pointer;border:none;
+}
+.btn-dark{
+  background:var(--ink);color:#fff;
+}
+.btn-dark:hover{background:#333;transform:translateY(-1px)}
+
+.btn-outline{
+  background:transparent;
+  border:1px solid var(--border2);
+  color:var(--ink2);
+}
+.btn-outline:hover{border-color:var(--ink);color:var(--ink);transform:translateY(-1px)}
+
+/* ── HERO CARD ── */
+.hero-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:36px;
+  animation:fadeIn 0.8s 0.3s ease both;
+}
+
+.hero-card-header{
+  display:flex;align-items:center;gap:14px;
+  margin-bottom:28px;padding-bottom:24px;
+  border-bottom:1px solid var(--border);
+}
+
+.hero-avatar{
+  width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(135deg,#e8e4dc,#d4cfc5);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:20px;font-weight:500;
+  color:var(--ink2);flex-shrink:0;
+  border:2px solid var(--border);
+}
+
+.hero-card-name{font-family:var(--serif);font-size:18px;font-weight:500;color:var(--ink)}
+.hero-card-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+
+.hero-meta{display:flex;flex-direction:column;gap:14px}
+
+.meta-row{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding:10px 0;border-bottom:1px solid var(--border);
+}
+.meta-row:last-child{border-bottom:none}
+
+.meta-label{font-size:11.5px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;font-weight:500}
+.meta-value{font-size:13.5px;color:var(--ink);font-weight:500;text-align:right}
+.meta-value.highlight{color:var(--gold);font-family:var(--serif);font-size:15px}
+
+/* ── DIVIDER ── */
+.divider{
+  max-width:1280px;margin:0 auto;
+  padding:0 120px;
+  border-top:1px solid var(--border);
+}
+
+/* ── SECTION ── */
+section{
+  max-width:1280px;margin:0 auto;
+  padding:88px 120px;
+}
+
+.sec-header{
+  display:grid;grid-template-columns:200px 1fr;gap:40px;
+  margin-bottom:64px;align-items:start;
+}
+
+.sec-num{
+  font-size:11px;letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--muted);font-weight:500;padding-top:6px;
+}
+
+h2{
+  font-family:var(--serif);
+  font-size:clamp(30px,3.5vw,44px);
+  font-weight:500;letter-spacing:-0.02em;
+  color:var(--ink);line-height:1.1;
+}
+
+h2 em{font-style:italic;color:var(--muted)}
+
+/* ── SKILLS ── */
+.skills-layout{
+  display:grid;grid-template-columns:200px 1fr;gap:40px;
+}
+
+.skill-group{display:flex;flex-direction:column;gap:32px}
+
+.skill-block{}
+.skill-block-label{
+  font-size:11px;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--muted);font-weight:500;margin-bottom:14px;
+  padding-bottom:10px;border-bottom:1px solid var(--border);
+}
+
+.skill-pills{display:flex;flex-wrap:wrap;gap:6px}
+
+.pill{
+  display:inline-block;padding:5px 13px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:99px;font-size:12.5px;color:var(--ink2);
+  font-weight:400;transition:all 0.2s;
+}
+.pill:hover{border-color:var(--border2);color:var(--ink);background:var(--gold-light)}
+
+/* ── EXPERIENCE ── */
+.exp-list{display:flex;flex-direction:column}
+
+.exp-item{
+  display:grid;grid-template-columns:200px 1fr;gap:40px;
+  padding:40px 0;border-top:1px solid var(--border);
+}
+.exp-item:last-child{border-bottom:1px solid var(--border)}
+
+.exp-meta{}
+.exp-period{
+  font-size:12px;color:var(--muted);letter-spacing:0.04em;
+  margin-bottom:6px;font-weight:400;
+}
+.exp-type{
+  display:inline-block;
+  font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--muted);
+  padding:3px 10px;border:1px solid var(--border);border-radius:99px;
+  font-weight:500;
+}
+
+.exp-content{}
+.exp-role{
+  font-family:var(--serif);font-size:22px;font-weight:500;
+  letter-spacing:-0.01em;color:var(--ink);margin-bottom:3px;
+}
+.exp-company{
+  font-size:13px;color:var(--muted);margin-bottom:18px;
+  display:flex;align-items:center;gap:8px;
+}
+.exp-company::before{content:'↳';color:var(--border2)}
+
+.exp-points{display:flex;flex-direction:column;gap:10px}
+.exp-point{
+  display:flex;gap:12px;
+  font-size:14px;color:var(--ink2);line-height:1.65;
+  font-weight:300;
+}
+.exp-point::before{content:'—';color:var(--border2);flex-shrink:0;margin-top:1px;font-size:13px}
+
+.exp-point strong{color:var(--ink);font-weight:500}
+
+/* ── PROJECTS ── */
+.proj-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+}
+
+.proj-card{
+  background:var(--surface);
+  padding:36px 32px;
+  display:flex;flex-direction:column;gap:0;
+  transition:background 0.2s;
+  cursor:default;
+}
+.proj-card:hover{background:var(--gold-light)}
+
+.proj-number{
+  font-size:11px;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:20px;font-weight:500;
+}
+
+.proj-name{
+  font-family:var(--serif);font-size:21px;font-weight:500;
+  color:var(--ink);letter-spacing:-0.01em;margin-bottom:14px;line-height:1.2;
+}
+
+.proj-desc{
+  font-size:13.5px;color:var(--ink2);line-height:1.7;
+  flex:1;margin-bottom:24px;font-weight:300;
+}
+
+.proj-footer{
+  border-top:1px solid var(--border);padding-top:20px;
+  display:flex;flex-wrap:wrap;gap:6px;
+}
+
+/* ── ACHIEVEMENTS ── */
+.ach-table{width:100%;border-collapse:collapse}
+
+.ach-row{
+  display:grid;grid-template-columns:200px 1fr 160px;gap:40px;
+  padding:24px 0;border-top:1px solid var(--border);
+  align-items:start;
+}
+.ach-row:last-child{border-bottom:1px solid var(--border)}
+
+.ach-cat{
+  font-size:11px;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--muted);font-weight:500;padding-top:2px;
+}
+
+.ach-main{
+  font-size:14.5px;color:var(--ink);font-weight:400;line-height:1.5;
+}
+
+.ach-sub{
+  font-size:13px;color:var(--muted);margin-top:3px;font-weight:300;
+}
+
+.ach-badge{
+  display:inline-block;padding:3px 12px;
+  border:1px solid var(--border2);border-radius:99px;
+  font-size:11.5px;color:var(--ink2);font-weight:500;
+  text-align:center;
+}
+
+/* ── CONTACT ── */
+.contact-layout{
+  display:grid;grid-template-columns:200px 1fr;gap:40px;
+}
+
+.contact-intro{
+  font-family:var(--serif);font-size:clamp(24px,3vw,38px);
+  font-weight:500;letter-spacing:-0.02em;line-height:1.15;
+  color:var(--ink);margin-bottom:24px;
+}
+
+.contact-intro em{font-style:italic;color:var(--muted)}
+
+.contact-bio{
+  font-size:15px;color:var(--ink2);font-weight:300;
+  line-height:1.75;max-width:500px;margin-bottom:36px;
+}
+
+.contact-links-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:8px;
+  max-width:460px;
+}
+
+.contact-link{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 18px;
+  background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--radius);
+  text-decoration:none;color:var(--ink2);font-size:13px;font-weight:400;
+  transition:all 0.2s;
+}
+.contact-link:hover{
+  border-color:var(--ink);color:var(--ink);
+  background:var(--gold-light);
+}
+
+.contact-link-label{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px;font-weight:500}
+.contact-link-val{font-size:13px;color:var(--ink)}
+.contact-link-arrow{color:var(--muted);font-size:16px;margin-left:8px}
+
+/* ── FOOTER ── */
+footer{
+  border-top:1px solid var(--border);
+  padding:28px 120px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+
+.footer-copy{font-size:12.5px;color:var(--muted);font-weight:300}
+.footer-right{font-size:12.5px;color:var(--muted);font-style:italic;font-family:var(--serif)}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:none}
+}
+
+.reveal{opacity:0;transform:translateY(14px);transition:opacity 0.6s ease,transform 0.6s ease}
+.reveal.on{opacity:1;transform:none}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .side-rule{display:none}
+  nav{padding:0 24px}
+  .nav-center{display:none}
+  .hero{grid-template-columns:1fr;padding:100px 24px 60px;gap:40px}
+  .hero-card{display:none}
+  section{padding:64px 24px}
+  .sec-header,.skills-layout,.exp-item,.ach-row,.contact-layout{grid-template-columns:1fr;gap:16px}
+  .sec-num{display:none}
+  footer{padding:24px;flex-direction:column;gap:8px;text-align:center}
+  .proj-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="side-rule"></div>
+<div class="side-rule side-rule-right"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-name">Vinuthna Vadikari</a>
+  <div class="nav-center nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-right">
+    <div class="availability-dot"></div>
+    <span class="availability-text">Available for opportunities</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="hero-label">Full Stack Developer · B.Tech CSE '27</div>
+    <h1>Vinuthna<br><em>Vadikari</em></h1>
+    <div class="hero-title-line">Full Stack Developer & Java Specialist</div>
+    <p class="hero-bio">Computer Science undergraduate at Mohan Babu University with a 9.81 CGPA. I build scalable, production-ready applications — from REST APIs and Spring Boot backends to React frontends. Interned at Infosys Springboard and Salesforce. Solved 400+ LeetCode problems.</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-dark">View My Work</a>
+      <a href="mailto:vinuthnavadikari2006@gmail.com" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-card">
+    <div class="hero-card-header">
+      <div class="hero-avatar">VV</div>
+      <div>
+        <div class="hero-card-name">Vinuthna Vadikari</div>
+        <div class="hero-card-sub">Karimnagar, Telangana</div>
+      </div>
+    </div>
+    <div class="hero-meta">
+      <div class="meta-row">
+        <span class="meta-label">Current CGPA</span>
+        <span class="meta-value highlight">9.81 / 10</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">LeetCode</span>
+        <span class="meta-value">400+ Solved</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">HackerRank Java</span>
+        <span class="meta-value">5-Star Gold</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">Certification</span>
+        <span class="meta-value">ServiceNow CSA</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">Scholarship</span>
+        <span class="meta-value">Reliance Foundation</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">Hackathon</span>
+        <span class="meta-value">Top 20 / 100 Teams</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-header reveal">
+    <div class="sec-num">01 — Skills</div>
+    <h2>Technical <em>Expertise</em></h2>
+  </div>
+  <div class="skills-layout">
+    <div></div>
+    <div class="skill-group">
+      <div class="skill-block reveal">
+        <div class="skill-block-label">Languages & Core</div>
+        <div class="skill-pills">
+          <span class="pill">Java</span>
+          <span class="pill">SQL</span>
+          <span class="pill">JavaScript</span>
+          <span class="pill">Data Structures & Algorithms</span>
+          <span class="pill">Object-Oriented Programming</span>
+        </div>
+      </div>
+      <div class="skill-block reveal">
+        <div class="skill-block-label">Full Stack Development</div>
+        <div class="skill-pills">
+          <span class="pill">React.js</span>
+          <span class="pill">Spring Boot</span>
+          <span class="pill">REST APIs</span>
+          <span class="pill">HTML5 & CSS3</span>
+          <span class="pill">MVC Architecture</span>
+          <span class="pill">JWT Authentication</span>
+        </div>
+      </div>
+      <div class="skill-block reveal">
+        <div class="skill-block-label">Databases & Platforms</div>
+        <div class="skill-pills">
+          <span class="pill">PostgreSQL</span>
+          <span class="pill">MySQL</span>
+          <span class="pill">Salesforce CRM</span>
+          <span class="pill">Apex</span>
+          <span class="pill">Lightning Web Components</span>
+        </div>
+      </div>
+      <div class="skill-block reveal">
+        <div class="skill-block-label">Tools & Practices</div>
+        <div class="skill-pills">
+          <span class="pill">Git & GitHub</span>
+          <span class="pill">Postman</span>
+          <span class="pill">VS Code</span>
+          <span class="pill">Agile Collaboration</span>
+          <span class="pill">Problem Solving</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="padding-top:0">
+  <div class="sec-header reveal">
+    <div class="sec-num">02 — Experience</div>
+    <h2>Work <em>History</em></h2>
+  </div>
+  <div class="exp-list">
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-period">2025 – 2026</div>
+        <span class="exp-type">Internship</span>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Java Developer Intern</div>
+        <div class="exp-company">Infosys Springboard · Virtual</div>
+        <div class="exp-points">
+          <div class="exp-point">Developed <strong>VolunteerHub</strong>, a full-stack Volunteer & Event Management System using Spring Boot, featuring role-based dashboards for Admin, Organizer, and Volunteer personas.</div>
+          <div class="exp-point">Engineered REST APIs with <strong>JWT authentication</strong> and PostgreSQL integration, implementing core Java business logic for seamless data flow across all modules.</div>
+          <div class="exp-point">Built automated certificate generation, real-time notifications, document verification, and attendance tracking features end-to-end.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-period">Jul – Sep 2024</div>
+        <span class="exp-type">Internship</span>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Salesforce Developer Intern</div>
+        <div class="exp-company">Salesforce Virtual Internship · Remote</div>
+        <div class="exp-points">
+          <div class="exp-point">Architected <strong>Hands Men Threads</strong>, a Salesforce CRM application incorporating custom objects, streamlined workflows, and business intelligence reports.</div>
+          <div class="exp-point">Designed Apex triggers and validation rules to automate order processing and enforce business logic across the CRM platform.</div>
+          <div class="exp-point">Reduced manual data entry by <strong>40%</strong> through systematized workflows; created real-time dashboards that measurably improved reporting accuracy for stakeholders.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="padding-top:0">
+  <div class="sec-header reveal">
+    <div class="sec-num">03 — Projects</div>
+    <h2>Selected <em>Work</em></h2>
+  </div>
+  <div class="proj-grid">
+
+    <div class="proj-card reveal">
+      <div class="proj-number">Project 01 · Nov 2024</div>
+      <div class="proj-name">VolunteerHub</div>
+      <div class="proj-desc">Full-stack volunteer & event management platform. Secure JWT login, event scheduling, automated certificate generation, and admin document approval workflow with granular role-based access control.</div>
+      <div class="proj-footer">
+        <span class="pill">React</span>
+        <span class="pill">Spring Boot</span>
+        <span class="pill">PostgreSQL</span>
+        <span class="pill">JWT</span>
+      </div>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-number">Project 02 · Feb 2025</div>
+      <div class="proj-name">Smart Transport System</div>
+      <div class="proj-desc">Hackathon project — selected Top 20 out of 100 teams at Code Rush 2K25. Real-time transport tracking and route optimization web interface emphasizing clean UI and practical user experience.</div>
+      <div class="proj-footer">
+        <span class="pill">HTML5</span>
+        <span class="pill">CSS3</span>
+        <span class="pill">JavaScript</span>
+      </div>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-number">Project 03 · Aug 2024</div>
+      <div class="proj-name">Hands Men Threads</div>
+      <div class="proj-desc">Salesforce CRM solution for complete order, inventory, and customer lifecycle management. Automated workflows, Apex triggers, and real-time dashboards reduced manual data entry by 40%.</div>
+      <div class="proj-footer">
+        <span class="pill">Salesforce</span>
+        <span class="pill">Apex</span>
+        <span class="pill">LWC</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements" style="padding-top:0">
+  <div class="sec-header reveal">
+    <div class="sec-num">04 — Recognition</div>
+    <h2>Achievements & <em>Certifications</em></h2>
+  </div>
+  <div>
+    <div class="ach-row reveal">
+      <div class="ach-cat">Certification</div>
+      <div>
+        <div class="ach-main">ServiceNow Certified System Administrator</div>
+        <div class="ach-sub">Issued April 17, 2026</div>
+      </div>
+      <div><span class="ach-badge">CSA</span></div>
+    </div>
+    <div class="ach-row reveal">
+      <div class="ach-cat">Competitive</div>
+      <div>
+        <div class="ach-main">5-Star Gold Badge in Java</div>
+        <div class="ach-sub">HackerRank — Highest proficiency rating</div>
+      </div>
+      <div><span class="ach-badge">Gold</span></div>
+    </div>
+    <div class="ach-row reveal">
+      <div class="ach-cat">Problem Solving</div>
+      <div>
+        <div class="ach-main">400+ Problems Solved on LeetCode</div>
+        <div class="ach-sub">Across Easy, Medium, and Hard difficulty levels using Java & DSA</div>
+      </div>
+      <div><span class="ach-badge">DSA</span></div>
+    </div>
+    <div class="ach-row reveal">
+      <div class="ach-cat">Hackathon</div>
+      <div>
+        <div class="ach-main">Top 20 / 100 Teams — Code Rush 2K25</div>
+        <div class="ach-sub">Mohan Babu University · Web Development Track</div>
+      </div>
+      <div><span class="ach-badge">Top 20</span></div>
+    </div>
+    <div class="ach-row reveal">
+      <div class="ach-cat">Scholarship</div>
+      <div>
+        <div class="ach-main">Reliance Foundation Undergraduate Scholar</div>
+        <div class="ach-sub">Merit-based scholarship for outstanding academic excellence</div>
+      </div>
+      <div><span class="ach-badge">Merit</span></div>
+    </div>
+    <div class="ach-row reveal">
+      <div class="ach-cat">Academic</div>
+      <div>
+        <div class="ach-main">CGPA 9.81 — B.Tech Computer Science & Engineering</div>
+        <div class="ach-sub">Mohan Babu University · 97.5% in Intermediate (MPC)</div>
+      </div>
+      <div><span class="ach-badge">9.81 GPA</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="padding-top:0">
+  <div class="sec-header reveal">
+    <div class="sec-num">05 — Contact</div>
+    <h2>Let's <em>Connect</em></h2>
+  </div>
+  <div class="contact-layout">
+    <div></div>
+    <div>
+      <div class="contact-intro reveal">Open to internships,<br>full-time roles &<br><em>collaborations.</em></div>
+      <p class="contact-bio reveal">I'm actively looking for opportunities where I can contribute to meaningful engineering challenges. If you're hiring or just want to talk tech, I'd love to hear from you.</p>
+      <div class="contact-links-grid reveal">
+        <a href="mailto:vinuthnavadikari2006@gmail.com" class="contact-link">
+          <div>
+            <span class="contact-link-label">Email</span>
+            <span class="contact-link-val">vinuthnavadikari2006@gmail.com</span>
+          </div>
+          <span class="contact-link-arrow">→</span>
+        </a>
+        <a href="tel:+919392865680" class="contact-link">
+          <div>
+            <span class="contact-link-label">Phone</span>
+            <span class="contact-link-val">+91 93928 65680</span>
+          </div>
+          <span class="contact-link-arrow">→</span>
+        </a>
+        <a href="https://linkedin.com/in/vinuthnavadikari" target="_blank" class="contact-link">
+          <div>
+            <span class="contact-link-label">LinkedIn</span>
+            <span class="contact-link-val">vinuthnavadikari</span>
+          </div>
+          <span class="contact-link-arrow">→</span>
+        </a>
+        <a href="https://github.com/Vinuthnavadikari" target="_blank" class="contact-link">
+          <div>
+            <span class="contact-link-label">GitHub</span>
+            <span class="contact-link-val">Vinuthnavadikari</span>
+          </div>
+          <span class="contact-link-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-copy">© 2026 Vinuthna Vadikari · Karimnagar, Telangana</span>
+  <span class="footer-right">Full Stack Developer · B.Tech CSE '27</span>
+</footer>
+
+<script>
+const els = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries => {
+  entries.forEach((e,i) => {
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('on'), i * 55);
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:0.08});
+els.forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
